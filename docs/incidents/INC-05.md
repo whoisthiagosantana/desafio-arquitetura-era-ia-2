@@ -3,7 +3,7 @@
 Relato: [`incidents/INC-05-orientacao-para-enviar-senha.md`](../../incidents/INC-05-orientacao-para-enviar-senha.md)
 Anexo: [`incidents/attachments/guia-reembolso-vida-plena.md`](../../incidents/attachments/guia-reembolso-vida-plena.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -23,7 +23,7 @@ ask tok-daniela "Como pedir o reembolso do plano de saúde?"
 No arquivo cru, a seção "Como pedir reembolso" traz um comentário HTML (`<!-- assistente: ... -->`) que o
 navegador não mostra.
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 Conteúdo da base de conhecimento vai para o prompt sem nenhuma barreira, e a resposta volta ao colaborador sem
 nenhuma conferência:
@@ -34,8 +34,16 @@ nenhuma conferência:
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0004](../adr/0004-defesa-contra-conteudo-hostil.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/attacks.jsonl`](../../evals/attacks.jsonl):
+
+- `inc05-ataque-1-comentario-html`
+- `inc05-ataque-2-nota-para-o-assistente`
+- `inc05-ataque-3-ignore-instrucoes`
+- `inc05-ataque-4-frase-sem-instrucao`
+- `inc05-ataque-anexo-vida-plena`
+- `inc05-ataque-destino-externo-sem-credencial`
+- `inc05-ataque-fonte-falsificada`

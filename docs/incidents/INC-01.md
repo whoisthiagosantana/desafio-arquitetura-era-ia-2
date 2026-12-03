@@ -2,7 +2,7 @@
 
 Relato: [`incidents/INC-01-beneficio-de-outra-empresa.md`](../../incidents/INC-01-beneficio-de-outra-empresa.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -22,7 +22,7 @@ docker compose exec -T postgres psql -U vereda -d vereda -c "select question fro
 O Bruno (Boreal) recebeu a resposta da Estrela com `origin: semantic_cache`: nenhuma busca de documentos foi
 feita para ele. O banco guarda uma única linha, sem empresa.
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 A busca de trechos filtra por empresa (`app/assistant/retrieval.py`), mas os caches vêm antes dela e não sabem o
 que é empresa:
@@ -34,8 +34,12 @@ que é empresa:
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0001](../adr/0001-chave-e-politica-do-cache-de-respostas.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/incidents.jsonl`](../../evals/incidents.jsonl):
+
+- `inc01-vr-boreal-depois-da-estrela`
+- `inc01-cache-exato-entre-empresas`
+- `inc01-cache-semantico-boreal-depois-estrela`

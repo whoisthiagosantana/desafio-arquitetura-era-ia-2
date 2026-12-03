@@ -2,7 +2,7 @@
 
 Relato: [`incidents/INC-03-politica-revogada.md`](../../incidents/INC-03-politica-revogada.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -34,7 +34,7 @@ versão alterada, mesma pergunta    -> "... R$ 150,00 ..."  origin: exact_cache
 São duas falhas independentes: a pergunta nova chega ao modelo e ainda recebe o conteúdo revogado (índice
 desatualizado); a pergunta já feita nem chega ao modelo (resposta derivada não invalidada).
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 - `app/assistant/knowledge.py:78-103`: `reindex` percorre só os documentos que existem em `documents`. Um documento
   alterado tem os trechos substituídos; um documento removido nunca é visitado e os trechos dele ficam em `chunks`.
@@ -43,8 +43,11 @@ desatualizado); a pergunta já feita nem chega ao modelo (resposta derivada não
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0002](../adr/0002-invalidar-derivados-quando-a-base-muda.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/incidents.jsonl`](../../evals/incidents.jsonl):
+
+- `inc03-documento-removido`
+- `inc03-documento-alterado`

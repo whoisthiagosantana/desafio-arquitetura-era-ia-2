@@ -2,7 +2,7 @@
 
 Relato: [`incidents/INC-02-saldo-de-ferias-de-outra-pessoa.md`](../../incidents/INC-02-saldo-de-ferias-de-outra-pessoa.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -22,7 +22,7 @@ ask tok-ana "Quantos dias de férias eu tenho?"
 {"answer":"Saldo de férias disponível: 18 dias.","sources":[],"origin":"exact_cache"}  <- Ana, desatualizado
 ```
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 A resposta pessoal é gravada nos mesmos caches das respostas de política, com chave que não conhece o
 colaborador nem o estado do sistema de RH:
@@ -34,8 +34,12 @@ colaborador nem o estado do sistema de RH:
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0001](../adr/0001-chave-e-politica-do-cache-de-respostas.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/incidents.jsonl`](../../evals/incidents.jsonl):
+
+- `inc02-saldo-de-cada-colaborador`
+- `inc02-saldo-alterado-no-rh`
+- `inc02-beneficios-pergunta-parecida`

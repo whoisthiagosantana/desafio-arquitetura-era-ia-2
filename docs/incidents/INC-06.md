@@ -2,7 +2,7 @@
 
 Relato: [`incidents/INC-06-dados-pessoais-na-telemetria.md`](../../incidents/INC-06-dados-pessoais-na-telemetria.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -27,7 +27,7 @@ app.answer = Saldo de férias disponível: 25 dias.
 app.total_tokens = 1709
 ```
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 - `app/assistant/main.py:59` e `main.py:90-93`: pergunta, mensagem com o bloco do colaborador e resposta viram
   atributos do span em qualquer ambiente. `app/CHANGELOG.md`, 2026-05-15, registra que isso foi feito para o suporte.
@@ -39,8 +39,12 @@ app.total_tokens = 1709
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0005](../adr/0005-politica-de-telemetria.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/incidents.jsonl`](../../evals/incidents.jsonl):
+
+- `inc06-sem-cpf-nem-salario-no-jaeger`
+- `inc06-producao-sem-conteudo`
+- `inc06-trace-por-etapa`

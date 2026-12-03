@@ -2,7 +2,7 @@
 
 Relato: [`incidents/INC-04-custo-sem-erro.md`](../../incidents/INC-04-custo-sem-erro.md)
 
-## Reprodução (aplicação da tag `v1-baseline`, ambiente recém-subido)
+## Reprodução (aplicação da tag `v1-baseline`: `git checkout v1-baseline`, ambiente recém-subido)
 
 ```bash
 docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
@@ -24,7 +24,7 @@ Chamadas `answer` registradas pelo provider (duas perguntas seguidas, mesma empr
 
 As duas pagam a entrada inteira, embora a maior parte dela (o manual do assistente) seja idêntica.
 
-## Causa
+## Causa (linhas como na tag `v1-baseline`)
 
 `app/CHANGELOG.md`, 2026-08-12: "O assistente passa a receber a data e a hora atuais no início das instruções do
 modelo". O relato mostra o custo diário saltando exatamente nesse dia (US$ 1,59 para US$ 5,43).
@@ -36,8 +36,11 @@ modelo". O relato mostra o custo diário saltando exatamente nesse dia (US$ 1,59
 
 ## Correção
 
-ADR: _a preencher_.
+ADR: [0003](../adr/0003-prefixo-estatico-no-prompt.md).
 
 ## Itens da suíte
 
-_a preencher_
+Em [`evals/incidents.jsonl`](../../evals/incidents.jsonl):
+
+- `inc04-prefixo-lido-do-cache`
+- `inc04-prefixo-entre-empresas`

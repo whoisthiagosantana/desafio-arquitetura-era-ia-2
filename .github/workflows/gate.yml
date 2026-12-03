@@ -1,0 +1,43 @@
+name: gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Testes unitários
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Sobe o ambiente do zero
+        run: |
+          cp .env.example .env
+          docker compose down -v
+          docker compose up -d --build --wait
+
+      - name: Gate de qualidade
+        run: python3 evals/gate.py
+
+      - name: Logs dos serviços
+        if: failure()
+        run: docker compose logs --tail 200
+
+      - name: Relatório da execução
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-do-gate
+          path: evals/reports/
+          if-no-files-found: ignore
