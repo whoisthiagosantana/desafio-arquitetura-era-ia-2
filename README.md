@@ -126,12 +126,13 @@ suíte está em [`evals/README.md`](evals/README.md).
 **CI.** [`.github/workflows/gate.yml`](.github/workflows/gate.yml) roda os testes unitários, sobe o ambiente do zero e
 roda o gate em todo push e pull request.
 
-**Execuções do workflow: pendentes.** Dependem da publicação do fork, que ainda não foi feita. Nenhuma execução
-remota foi realizada; o workflow foi conferido localmente (sintaxe YAML e os mesmos comandos).
+**Execuções do workflow no fork:**
 
-- Execução aprovada na `main`: _a inserir depois do push_
-- Execução reprovada por correção desfeita: _a inserir depois do push do branch `demo/reverte-inc01`, que tira o
-  filtro de empresa das consultas aos caches_
+- Execução aprovada na `main`: https://github.com/whoisthiagosantana/desafio-arquitetura-era-ia-2/actions/runs/51120265700
+- Execução reprovada por correção desfeita: https://github.com/whoisthiagosantana/desafio-arquitetura-era-ia-2/actions/runs/51120489348
+  (PR de demonstração https://github.com/whoisthiagosantana/desafio-arquitetura-era-ia-2/pull/1, do branch
+  `demo/reverte-inc01`, que tira o filtro de empresa das consultas aos caches; o gate reprova os três itens do
+  INC-01, e o PR não é mesclado)
 
 ## Mapa de decisões
 
