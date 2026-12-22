@@ -38,8 +38,8 @@ def exact_key(question: str) -> str:
 def get_exact(scope: Scope, question: str) -> dict | None:
     with db.connect() as conn:
         row = conn.execute(
-            "SELECT response FROM answer_cache WHERE tenant_id = %s AND cache_key = %s AND generation = %s",
-            (scope.tenant_id, exact_key(question), scope.generation)).fetchone()
+            "SELECT response FROM answer_cache WHERE cache_key = %s",
+            (exact_key(question),)).fetchone()
     return row[0] if row else None
 
 
@@ -58,8 +58,8 @@ def get_semantic(scope: Scope, embedding: list[float]) -> tuple[dict, float] | N
     with db.connect() as conn:
         row = conn.execute(
             "SELECT response, 1 - (embedding <=> %s::vector) AS similarity FROM semantic_cache "
-            "WHERE tenant_id = %s AND generation = %s ORDER BY embedding <=> %s::vector LIMIT 1",
-            (vector, scope.tenant_id, scope.generation, vector),
+            "ORDER BY embedding <=> %s::vector LIMIT 1",
+            (vector, vector),
         ).fetchone()
     if row and row[1] >= config.SEMANTIC_CACHE_THRESHOLD:
         return row[0], float(row[1])
